@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sürpriz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <!-- Arkaplan kalplerin çıkacağı alan -->
+    <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+    <!-- İçerik -->
+    <section class="content">
+      <h1 class="title">Bir şey var…</h1>
+
+      <button id="tapBtn" class="tap-btn" type="button">Dokun 💙</button>
+
+      <div id="card" class="card" aria-hidden="true">
+        <div class="polaroid">
+          <img src="biz.jpg.jpeg" alt="Bizim fotoğrafımız" class="photo" />
+        </div>
+
+        <p class="caption">
+          Bu fotoğrafa her baktığımda<br />
+          gerçekten şanslı olduğumu anlıyorum artık...
+        </p>
+      </div>
+
+      <!-- Müzik -->
+      <audio id="music" src="sesinde.mp3.mp3" preload="auto"></audio>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

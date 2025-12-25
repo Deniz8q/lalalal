@@ -1,0 +1,148 @@
+:root{
+  --bg1:#070a12;
+  --bg2:#0c1226;
+  --text:#e9ecff;
+  --muted:#b8c0ff;
+  --card:#ffffff;
+  --shadow: 0 18px 40px rgba(0,0,0,.45);
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; }
+
+body{
+  color: var(--text);
+  background: radial-gradient(1200px 800px at 50% 20%, #1a2a5a 0%, var(--bg1) 55%, var(--bg2) 100%);
+  overflow:hidden;
+}
+
+/* iPhone notch vb. için */
+.app{
+  height: 100svh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+           env(safe-area-inset-bottom) env(safe-area-inset-left);
+  position: relative;
+}
+
+/* Kalp katmanı */
+.hearts{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+/* İçerik ortalama */
+.content{
+  position:relative;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  padding: 22px;
+  text-align:center;
+}
+
+.title{
+  margin:0;
+  font-size: clamp(22px, 5vw, 28px);
+  letter-spacing:.3px;
+  opacity:.95;
+}
+
+.tap-btn{
+  border:0;
+  padding: 14px 22px;
+  font-size: 18px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.12);
+  color: var(--text);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  transition: transform .15s ease, background .15s ease;
+}
+.tap-btn:active{ transform: scale(.97); }
+.tap-btn:hover{ background: rgba(255,255,255,.16); }
+
+.card{
+  width: min(92vw, 360px);
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+  animation: pop .55s ease forwards;
+}
+
+.card.show{ display:flex; }
+
+.polaroid{
+  background: var(--card);
+  border-radius: 18px;
+  padding: 16px 16px 34px;
+  box-shadow: var(--shadow);
+  transform: rotate(-1.2deg);
+}
+
+.photo{
+  width: 100%;
+  height: auto;
+  display:block;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.caption{
+  margin:0;
+  font-size: 16px;
+  line-height: 1.35;
+  color: rgba(233,236,255,.92);
+  text-shadow: 0 2px 14px rgba(0,0,0,.5);
+}
+
+/* Kalpler */
+.heart{
+  position:absolute;
+  left: var(--x);
+  bottom: -40px;
+  width: var(--s);
+  height: var(--s);
+  opacity: .9;
+  filter: drop-shadow(0 8px 14px rgba(0,0,0,.35));
+  animation: floatUp var(--d) linear forwards;
+  transform: translateY(0) scale(1);
+}
+
+/* CSS ile kalp şekli */
+.heart::before,
+.heart::after{
+  content:"";
+  position:absolute;
+  width: 50%;
+  height: 80%;
+  background: var(--c);
+  border-radius: 999px 999px 0 0;
+  top: 10%;
+}
+.heart::before{
+  left: 25%;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+.heart::after{
+  right: 25%;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+
+@keyframes floatUp{
+  0%   { transform: translateY(0) translateX(0) scale(1); opacity:.0; }
+  10%  { opacity:.95; }
+  100% { transform: translateY(-110vh) translateX(var(--drift)) scale(.9); opacity:0; }
+}
+
+@keyframes pop{
+  0%{ transform: translateY(14px) scale(.98); opacity:0; }
+  100%{ transform: translateY(0) scale(1); opacity:1; }
+}
